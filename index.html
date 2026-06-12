@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asep & Amelisa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <canvas id="canvas-bg"></canvas>
+
+    <div id="cover-page" class="cover-page">
+        <div class="cover-content">
+            <h1 class="title">Asep & Amelisa</h1>
+            <p class="subtitle">Undangan Pernikahan</p>
+            <div class="cloud cloud-1"></div>
+            <div class="cloud cloud-2"></div>
+            <button id="open-btn" class="btn-primary">Buka Undangan</button>
+        </div>
+    </div>
+
+    <main id="main-content" class="main-content hidden">
+        <section class="hero-section">
+            <div class="clouds-bg"></div>
+            <div class="couple-illustration">
+                <img src="undangan.jpg" alt="Undangan Asep & Amelisa" class="couple-img">
+            </div>
+            <h1 class="title-main">Asep & Amelisa</h1>
+            <p class="wedding-text">Kami mengundang Anda untuk hadir di hari bahagia kami</p>
+        </section>
+
+        <section class="details-section" id="profile-section" style="padding-top: 1rem;">
+            <div class="card-details profile-card" id="hero-end" style="margin-bottom: 0;">
+                <h2 class="title-main" style="font-size: 2.2rem; margin-bottom: 20px;">Mempelai Pria</h2>
+                <div class="profile-name">Asep Firmansyah</div>
+                <div class="profile-parents">Putra dari Bpk. Tatang &amp; Ibu Herniamah</div>
+            </div>
+
+            <div class="profile-separator">&amp;</div>
+
+            <div class="card-details profile-card" style="margin-top: 0;">
+                <h2 class="title-main" style="font-size: 2.2rem; margin-bottom: 20px;">Mempelai Wanita</h2>
+                <div class="profile-name">Amelisa</div>
+                <div class="profile-parents">Putri dari Bpk. Didin &amp; Ibu Emin</div>
+            </div>
+        </section>
+
+        <section class="details-section quran-section">
+            <div class="card-details quran-card">
+                <i class="fa-solid fa-book-quran icon"></i>
+                <h2>Ayat Suci Al-Qur'an</h2>
+                <div class="divider"></div>
+                <p class="quran-arabic" lang="ar" dir="rtl">
+                    وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُمْ مِنْ أَنْفُسِكُمْ أَزْوَاجًا لِتَسْكُنُوا إِلَيْهَا
+                    وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً
+                </p>
+                <p class="quran-translation">
+                    "Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri,
+                    agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."
+                </p>
+                <p class="quran-reference">QS. Ar-Rum: 21</p>
+            </div>
+        </section>
+
+        <section class="details-section" id="event-time-section">
+            <div class="card-details">
+                <i class="fa-regular fa-calendar-heart icon"></i>
+                <h2>Waktu Acara</h2>
+                <div class="divider"></div>
+
+                <div class="countdown-container" id="countdown">
+                    <div class="time-box"><div id="days">00</div><span>Hari</span></div>
+                    <div class="time-box"><div id="hours">00</div><span>Jam</span></div>
+                    <div class="time-box"><div id="minutes">00</div><span>Menit</span></div>
+                    <div class="time-box"><div id="seconds">00</div><span>Detik</span></div>
+                </div>
+
+                <div class="divider"></div>
+                <p class="date" style="font-weight: bold;">Rabu, 24 Juni 2026</p>
+
+                <div class="event-box event-box-akad">
+                    <p class="time event-title">Akad Nikah</p>
+                    <p class="time">08:00 - 09:00 WIB</p>
+                </div>
+
+                <div class="event-box event-box-resepsi">
+                    <p class="time event-title">Resepsi</p>
+                    <p class="time">09:00 WIB - Selesai</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="details-section" id="location-section">
+            <div class="card-details" id="map">
+                <i class="fa-solid fa-location-dot icon"></i>
+                <h2>Lokasi Acara</h2>
+                <div class="divider"></div>
+                <p class="location-name">Majalaya, Desa Cibeet</p>
+                <p class="location-address">Kecamatan Ibun, Jl. Omaa Anggawisastra RT 02 RW 06</p>
+                <div class="map-frame">
+                    <iframe src="https://www.google.com/maps?q=Kecamatan%20Ibun%20Jl.%20Omaa%20Anggawisastra%20RT%2002%20RW%2006%20Majalaya%20Desa%20Cibeet&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta Lokasi Acara"></iframe>
+                </div>
+                <a href="https://maps.app.goo.gl/RQgVxZvQB67BT84R8" target="_blank" rel="noopener" class="btn-secondary"><i class="fa-solid fa-map"></i> Lihat Peta</a>
+            </div>
+        </section>
+
+        <section class="details-section" style="padding-top: 0;">
+            <div class="card-details" id="rsvp">
+                <i class="fa-solid fa-envelope-open-text icon"></i>
+                <h2>RSVP</h2>
+                <div class="divider"></div>
+                <p class="location-address">Konfirmasi kehadiran Anda</p>
+                <a href="rsvp.html" class="btn-secondary" data-save-scroll>Isi Form Kehadiran</a>
+            </div>
+
+            <div class="card-details" id="gift">
+                <i class="fa-solid fa-gift icon"></i>
+                <h2>Wedding Gift</h2>
+                <div class="divider"></div>
+                <p class="location-address">Doa restu Anda merupakan karunia yang sangat berarti.</p>
+                <a href="gift.html" class="btn-secondary" data-save-scroll><i class="fa-solid fa-credit-card"></i> Kirim Hadiah</a>
+            </div>
+        </section>
+
+        <section class="details-section" id="rsvp-list-section" style="padding-top: 0; padding-bottom: 0;">
+            <div class="card-details">
+                <i class="fa-solid fa-users icon"></i>
+                <h2>Daftar Kehadiran</h2>
+                <div class="divider"></div>
+                <div id="rsvp-container" style="text-align: left; max-height: 250px; overflow-y: auto; padding-right: 10px;"></div>
+            </div>
+        </section>
+
+        <div class="bottom-padder"></div>
+    </main>
+
+    <nav class="bottom-nav hidden" id="bottom-nav">
+        <a href="https://maps.app.goo.gl/RQgVxZvQB67BT84R8" target="_blank" rel="noopener" class="nav-item">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <span>Map</span>
+        </a>
+        <a href="rsvp.html" class="nav-item" data-save-scroll>
+            <i class="fa-solid fa-envelope-open-text"></i>
+            <span>RSVP</span>
+        </a>
+        <a href="gift.html" class="nav-item" data-save-scroll>
+            <i class="fa-solid fa-gift"></i>
+            <span>Gift</span>
+        </a>
+    </nav>
+
+    <div id="youtube-player" class="youtube-player" aria-hidden="true"></div>
+    <button class="music-toggle hidden" id="music-toggle" type="button" aria-label="Putar atau jeda musik">
+        <i class="fa-solid fa-music"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

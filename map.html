@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peta Lokasi Acara</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .page-container {
+            align-items: center;
+            background: linear-gradient(180deg, var(--blue-pastel) 0%, var(--bg-cream) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-container">
+        <div class="card-details" style="max-width: 600px;">
+            <i class="fa-solid fa-map-location-dot icon"></i>
+            <h2>Peta Lokasi</h2>
+            <div class="divider"></div>
+            <p class="location-name">Majalaya, Desa Cibeet</p>
+            <p class="location-address">Kecamatan Ibun, Jl. Omaa Anggawisastra RT 02 RW 06</p>
+
+            <div class="map-frame map-frame-large">
+                <iframe src="https://www.google.com/maps?q=Kecamatan%20Ibun%20Jl.%20Omaa%20Anggawisastra%20RT%2002%20RW%2006%20Majalaya%20Desa%20Cibeet&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta Lokasi Acara"></iframe>
+            </div>
+
+            <a href="https://maps.app.goo.gl/RQgVxZvQB67BT84R8" target="_blank" rel="noopener" class="btn-secondary"><i class="fa-solid fa-location-arrow"></i> Buka Google Maps</a>
+            <br>
+            <a href="index.html?opened=true" class="btn-secondary"><i class="fa-solid fa-arrow-left"></i> Kembali ke Undangan</a>
+        </div>
+    </div>
+</body>
+
+</html>
