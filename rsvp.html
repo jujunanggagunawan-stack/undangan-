@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RSVP - Asep & Amelisa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .page-container {
+            align-items: center;
+            background: linear-gradient(180deg, var(--blue-pastel) 0%, var(--bg-cream) 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .form-group input,
+        .form-group select {
+            border: 2px solid var(--leaf-green);
+            border-radius: 10px;
+            font-family: var(--font-body);
+            font-size: 1.1rem;
+            padding: 10px;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-container">
+        <div class="card-details" style="max-width: 500px;">
+            <i class="fa-solid fa-envelope-open-text icon"></i>
+            <h2>RSVP</h2>
+            <div class="divider"></div>
+            <p class="location-address">Konfirmasi Kehadiran Anda</p>
+
+            <form id="rsvpForm" name="submit-to-google-sheet">
+                <div class="form-group">
+                    <label for="name">Nama Lengkap</label>
+                    <input type="text" id="name" name="NAMA" placeholder="Contoh: Budi Santoso" required>
+                </div>
+                <div class="form-group">
+                    <label for="attendance">Kehadiran</label>
+                    <select id="attendance" name="STATUS" required>
+                        <option value="hadir">Hadir</option>
+                        <option value="tidak_hadir">Tidak Hadir</option>
+                        <option value="ragu">Masih Ragu</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="guests">Jumlah Tamu</label>
+                    <input type="number" id="guests" name="JUMLAH" min="1" max="5" value="1" required>
+                </div>
+                <button type="submit" id="submitBtn" class="btn-primary" style="font-size: 1.2rem; padding: 10px 20px; width: 100%;">Kirim Konfirmasi</button>
+            </form>
+
+            <br>
+            <a href="index.html?opened=true" class="btn-secondary"><i class="fa-solid fa-arrow-left"></i> Kembali ke Undangan</a>
+        </div>
+    </div>
+
+    <div id="toast" class="toast-notification">
+        <i class="fa-solid fa-circle-check"></i>
+        <span>Terima kasih! RSVP berhasil dikirim.</span>
+    </div>
+
+    <script>
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbyB-EvmZZgQX1FyhPPRnWqMeyOv1uL6ZwLMEb0kbBZKhvh8bdI0Ic8U3kTn5qKDcQfx/exec';
+        const form = document.forms['submit-to-google-sheet'];
+        const btn = document.getElementById('submitBtn');
+        const defaultBtnText = btn.innerHTML;
+
+        function saveLocalRsvp() {
+            const name = document.getElementById('name').value;
+            const attendance = document.getElementById('attendance').value;
+            const guests = document.getElementById('guests').value;
+            const rsvpList = JSON.parse(localStorage.getItem('rsvpList') || '[]');
+
+            rsvpList.push({ name, attendance, guests, timestamp: new Date().toISOString() });
+            localStorage.setItem('rsvpList', JSON.stringify(rsvpList));
+        }
+
+        function showSuccessAndReturn() {
+            saveLocalRsvp();
+            document.getElementById('toast').classList.add('show');
+            setTimeout(() => {
+                window.location.href = 'index.html?opened=true';
+            }, 2000);
+        }
+
+        function submitToGoogleSheet() {
+            const payload = {
+                NAMA: document.getElementById('name').value,
+                STATUS: document.getElementById('attendance').value,
+                JUMLAH: document.getElementById('guests').value,
+                TIMESTAMP: new Date().toISOString()
+            };
+
+            return fetch(scriptURL, {
+                method: 'POST',
+                mode: 'no-cors',
+                body: JSON.stringify(payload)
+            });
+        }
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            btn.innerHTML = 'Mengirim... <i class="fa-solid fa-spinner fa-spin"></i>';
+            btn.disabled = true;
+
+            submitToGoogleSheet()
+                .then(showSuccessAndReturn)
+                .catch(error => {
+                    console.error('Error!', error.message);
+                    alert('Maaf, RSVP belum berhasil dikirim ke Google Sheet. Silakan cek koneksi lalu coba lagi.');
+                    btn.innerHTML = defaultBtnText;
+                    btn.disabled = false;
+                });
+        });
+    </script>
+</body>
+
+</html>
