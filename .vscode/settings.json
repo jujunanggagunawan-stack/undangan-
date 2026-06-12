@@ -1,5 +1,6 @@
 {
     "autoAiGitCommit.autoStart": true,
     "autoAiGitCommit.commitDelay": 30,
-    "autoAiGitCommit.geminiApiKey": "AQ.Ab8RN6LCzozaauC1bWxhdXRTrbvjM5HCpY2JHqNfT-x_CEd29Q"
+    "autoAiGitCommit.geminiApiKey": "AQ.Ab8RN6LCzozaauC1bWxhdXRTrbvjM5HCpY2JHqNfT-x_CEd29Q",
+    "autogitcommit.enable": true
 }
