@@ -266,6 +266,35 @@ h2 {
     pointer-events: none;
 }
 
+.subpage {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    min-height: 100vh;
+    padding: 2rem 1rem 80px;
+    z-index: 20;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.subpage.hidden {
+    opacity: 0;
+    pointer-events: none;
+    z-index: -1;
+}
+
+#page-rsvp {
+    background: linear-gradient(180deg, var(--blue-pastel) 0%, var(--bg-cream) 100%);
+}
+
+#page-gift {
+    background: linear-gradient(180deg, var(--peach-light) 0%, var(--bg-cream) 100%);
+}
+
 .hero-section {
     align-items: center;
     background: linear-gradient(180deg, rgba(255, 229, 217, 0.94) 0%, var(--bg-cream) 100%);
@@ -721,6 +750,7 @@ h2 {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
@@ -862,9 +892,14 @@ h2 {
 }
 
 @media (max-width: 600px) {
+
     h1.title,
     h1.title-main {
-        font-size: clamp(3rem, 15vw, 4.4rem);
+        font-size: clamp(2.5rem, 12vw, 4rem);
+    }
+
+    .subpage {
+        padding: 2rem 0.5rem 80px;
     }
 
     .couple-illustration {
@@ -897,6 +932,8 @@ h2 {
 
     .card-details {
         padding: 1.5rem 1rem;
+        margin: 0 0.5rem;
+        max-width: calc(100% - 1rem);
     }
 
     .quran-arabic {

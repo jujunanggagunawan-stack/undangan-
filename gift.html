@@ -7,7 +7,9 @@
     <title>Wedding Gift - Asep & Amelisa</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
     <style>
@@ -51,23 +53,22 @@
             <i class="fa-solid fa-gift icon"></i>
             <h2>Wedding Gift</h2>
             <div class="divider"></div>
-            <p class="location-address">Bagi keluarga dan sahabat yang ingin memberikan tanda kasih, dapat mengirimkan melalui:</p>
+            <p class="location-address">Bagi keluarga dan sahabat yang ingin memberikan tanda kasih, dapat mengirimkan
+                melalui:</p>
 
             <div class="bank-details">
-                <div class="bank-name">BCA (Dummy)</div>
-                <div class="bank-account">1234567890</div>
+                <div class="bank-name">Bank DANA</div>
+                <div class="bank-account">083149942794</div>
                 <div>a.n. Asep Firmansyah</div>
+                <button class="btn-primary" style="margin-top: 15px; font-size: 0.9rem; padding: 8px 15px;"
+                    onclick="copyRekening('083149942794')"><i class="fa-regular fa-copy"></i> Salin Rekening</button>
             </div>
 
-            <div class="bank-details">
-                <div class="bank-name">Mandiri (Dummy)</div>
-                <div class="bank-account">0987654321</div>
-                <div>a.n. Amelisa</div>
-            </div>
 
-            <button class="btn-primary" style="font-size: 1.2rem; padding: 10px 20px; margin: 10px 0;" onclick="document.getElementById('toast').classList.add('show'); setTimeout(() => document.getElementById('toast').classList.remove('show'), 2500);">Salin Nomor Rekening</button>
+
             <br>
-            <a href="index.html?opened=true" class="btn-secondary"><i class="fa-solid fa-arrow-left"></i> Kembali ke Undangan</a>
+            <a href="index.html?opened=true" class="btn-secondary"><i class="fa-solid fa-arrow-left"></i> Kembali ke
+                Undangan</a>
         </div>
     </div>
 
@@ -75,6 +76,18 @@
         <i class="fa-solid fa-circle-check"></i>
         <span>Nomor rekening disalin!</span>
     </div>
+    <script>
+        function copyRekening(rek) {
+            navigator.clipboard.writeText(rek).then(() => {
+                const toast = document.getElementById('toast');
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 2500);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+                alert('Gagal menyalin nomor rekening');
+            });
+        }
+    </script>
 </body>
 
 </html>

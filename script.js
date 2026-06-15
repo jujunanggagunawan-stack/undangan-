@@ -132,7 +132,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('opened') === 'true') {
+    if (urlParams.get('opened') === 'true' || window.location.hash === '#main' || window.location.hash === '#rsvp' || window.location.hash === '#gift') {
         coverPage.style.display = 'none';
         mainContent.classList.remove('hidden');
 
@@ -148,6 +148,56 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (musicToggle) musicToggle.classList.remove('hidden');
     }
+
+    // SPA HASH ROUTING LOGIC
+    const rsvpPage = document.getElementById('page-rsvp');
+    const giftPage = document.getElementById('page-gift');
+
+    function handleHashChange() {
+        const hash = window.location.hash;
+
+        // Save scroll position before hiding main page
+        if ((hash === '#rsvp' || hash === '#gift') && !mainContent.classList.contains('hidden')) {
+            saveCurrentScrollPosition();
+        }
+
+        if (hash === '#rsvp') {
+            mainContent.classList.add('hidden');
+            if (giftPage) giftPage.classList.add('hidden');
+            if (rsvpPage) {
+                rsvpPage.classList.remove('hidden');
+                window.scrollTo(0, 0);
+            }
+        } else if (hash === '#gift') {
+            mainContent.classList.add('hidden');
+            if (rsvpPage) rsvpPage.classList.add('hidden');
+            if (giftPage) {
+                giftPage.classList.remove('hidden');
+                window.scrollTo(0, 0);
+            }
+        } else {
+            // Main page
+            if (rsvpPage) rsvpPage.classList.add('hidden');
+            if (giftPage) giftPage.classList.add('hidden');
+            if (coverPage.style.display === 'none') {
+                mainContent.classList.remove('hidden');
+
+                // Restore scroll position when returning
+                const savedScrollY = Number(sessionStorage.getItem('invitationScrollY') || 0);
+                if (savedScrollY > 0) {
+                    requestAnimationFrame(() => {
+                        window.scrollTo(0, savedScrollY);
+                        updateBottomNavVisibility();
+                    });
+                } else {
+                    updateBottomNavVisibility();
+                }
+            }
+        }
+    }
+    window.addEventListener('hashchange', handleHashChange);
+    handleHashChange(); // Run on init
+
 
     const revealElements = document.querySelectorAll('.hero-section > *, .card-details, .profile-separator');
     revealElements.forEach(el => el.classList.add('reveal'));
@@ -250,6 +300,84 @@ document.addEventListener('DOMContentLoaded', () => {
         rsvpContainer.innerHTML = '<p style="text-align: center; color: var(--text-light);">Memuat daftar kehadiran...</p>';
         loadRsvpsFromSheet();
     }
+
+    // RSVP Form Submission & Gift Copying Logic
+    const rsvpForm = document.getElementById('rsvpForm');
+    if (rsvpForm) {
+        const btn = document.getElementById('submitBtn');
+        const defaultBtnText = btn.innerHTML;
+
+        function saveLocalRsvp() {
+            const name = document.getElementById('name').value;
+            const attendance = document.getElementById('attendance').value;
+            const guests = document.getElementById('guests').value;
+            const rsvpList = JSON.parse(localStorage.getItem('rsvpList') || '[]');
+
+            rsvpList.push({ name, attendance, guests, timestamp: new Date().toISOString() });
+            localStorage.setItem('rsvpList', JSON.stringify(rsvpList));
+        }
+
+        function showSuccessAndReturn() {
+            saveLocalRsvp();
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').innerText = "Terima kasih! RSVP berhasil dikirim.";
+            toast.classList.add('show');
+
+            // Reload RSVPs dynamically
+            const rsvpContainerLocal = document.getElementById('rsvp-container');
+            if (rsvpContainerLocal) {
+                const localRsvpList = JSON.parse(localStorage.getItem('rsvpList') || '[]');
+                renderRsvpList(localRsvpList);
+            }
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+                window.location.hash = '#main';
+            }, 2000);
+        }
+
+        function submitToGoogleSheet() {
+            const payload = {
+                NAMA: document.getElementById('name').value,
+                STATUS: document.getElementById('attendance').value,
+                JUMLAH: document.getElementById('guests').value,
+                TIMESTAMP: new Date().toISOString()
+            };
+
+            return fetch(scriptURL, {
+                method: 'POST',
+                mode: 'no-cors',
+                body: JSON.stringify(payload)
+            });
+        }
+
+        rsvpForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            btn.innerHTML = 'Mengirim... <i class="fa-solid fa-spinner fa-spin"></i>';
+            btn.disabled = true;
+
+            submitToGoogleSheet()
+                .then(showSuccessAndReturn)
+                .catch(error => {
+                    console.error('Error!', error.message);
+                    alert('Maaf, RSVP belum berhasil dikirim ke Google Sheet. Silakan cek koneksi lalu coba lagi.');
+                    btn.innerHTML = defaultBtnText;
+                    btn.disabled = false;
+                });
+        });
+    }
+
+    window.copyRekening = function (rek) {
+        navigator.clipboard.writeText(rek).then(() => {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').innerText = "Nomor rekening disalin!";
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }).catch(err => {
+            console.error('Failed to copy: ', err);
+            alert('Gagal menyalin nomor rekening');
+        });
+    };
 
     const targetDate = new Date('2026-06-24T08:00:00+07:00').getTime();
 
